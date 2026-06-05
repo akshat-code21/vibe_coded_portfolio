@@ -104,6 +104,14 @@ select {
   --tw-ring-color: rgba(246, 241, 232, 0.12);
 }
 
+/* The substring selector above also catches elements that only have hover:border-ink/
+   in their class string (e.g. nav links with `border-transparent hover:border-ink/15`).
+   This reset — appearing later in the cascade — corrects those elements back to
+   transparent so they don't show a spurious border in dark mode at rest. */
+.dark .border-transparent {
+  border-color: transparent;
+}
+
 .dark .border-sage\/20 {
   border-color: rgba(126, 151, 122, 0.28);
 }
