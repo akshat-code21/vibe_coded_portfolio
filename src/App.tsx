@@ -4,6 +4,7 @@ import { ExperienceSection } from "./components/ExperienceSection";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { ProjectsSection } from "./components/ProjectsSection";
+import { ScrollControls } from "./components/ScrollControls";
 import { SkillsSection } from "./components/SkillsSection";
 import type { Theme } from "./components/types";
 
@@ -34,6 +35,7 @@ function App() {
         <SkillsSection />
         <Footer />
       </div>
+      <ScrollControls />
     </main>
   );
 }
