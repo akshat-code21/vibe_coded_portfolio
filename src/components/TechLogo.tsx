@@ -21,7 +21,14 @@ export function TechLogo({ name, size = "md" }: { name: string; size?: "md" | "l
   }
 
   return (
-    <span className={`${boxSize} inline-flex items-center justify-center`}>
+    // inline style for backgroundColor bypasses the .dark .bg-white CSS override,
+    // guaranteeing a real white surface so dark/black icons (#000, #010101) are
+    // always legible in dark mode.
+    <span
+      className={`${boxSize} inline-flex items-center justify-center border border-ink/10 p-1.5`}
+      style={{ backgroundColor: "#ffffff" }}
+      aria-hidden="true"
+    >
       <img
         src={logo}
         alt=""

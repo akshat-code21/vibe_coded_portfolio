@@ -15,10 +15,12 @@ export function CompanyLogo({ logo, fallback }: { logo: Experience["logo"]; fall
       target="_blank"
       rel="noreferrer"
       aria-label={`${fallback} website`}
-      className="inline-flex h-16 min-w-36 items-center justify-center border border-ink/10 bg-white px-4 py-3 text-ink transition hover:border-lake hover:bg-lake hover:text-white"
+      // bg-slate-800 is NOT overridden by .dark .bg-white — it stays dark in both modes,
+      // so white logos (InterviewBee, Infigon) are always visible.
+      className="inline-flex h-16 min-w-36 items-center justify-center border border-slate-700 bg-slate-800 px-4 py-3 text-white transition hover:border-lake hover:bg-lake"
     >
       {failed ? (
-        <span className="text-lg font-semibold">{initials}</span>
+        <span className="text-lg font-semibold text-white">{initials}</span>
       ) : (
         <img src={logo.src} alt={logo.alt} className="max-h-9 max-w-32 object-contain" onError={() => setFailed(true)} />
       )}
